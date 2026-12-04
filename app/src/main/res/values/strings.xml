@@ -1,0 +1,106 @@
+<resources>
+    <string name="app_name">Lock</string>
+
+    <!-- Accessibility & Device Admin System Descriptions -->
+    <string name="accessibility_service_label">Lock App Blocker Guard</string>
+    <string name="accessibility_service_description">Monitors foreground app launches to block selected apps during the locked schedule, and prevents uninstall, force-stop, clock tampering, or safe-mode bypass while locked.</string>
+    <string name="device_admin_label">Lock Uninstall Protection</string>
+    <string name="device_admin_description">Prevents Lock from being uninstalled while blocking is active.</string>
+    <string name="device_admin_disable_warning">Lock protection is active. Deactivating Device Admin will allow uninstallation of the blocker.</string>
+
+    <!-- Notification Strings -->
+    <string name="notif_channel_guard_name">Active Lock Guard</string>
+    <string name="notif_channel_guard_desc">Persistent status notification while Lock is active.</string>
+    <string name="notif_channel_unlock_name">Schedule Alerts</string>
+    <string name="notif_channel_unlock_desc">Notifies you when Lock automatically locks or unlocks on schedule.</string>
+    <string name="notif_guard_title">Lock Active Until %1$s</string>
+    <string name="notif_guard_body">Blocking %1$d apps • Anti-bypass &amp; reboot guard active</string>
+    <string name="notif_unlocked_title">Open Window Started (%1$s – %2$s)</string>
+    <string name="notif_unlocked_body">Apps unlocked. Edit your app list or timings before auto-lock at %2$s.</string>
+    <string name="notif_autolocked_title">Auto-Locked at %1$s</string>
+    <string name="notif_autolocked_body">Blocking %1$d selected apps until %2$s.</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_vault">Lock</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_shield">Shield</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Lock Dashboard -->
+    <string name="status_armed">LOCKED UNTIL %1$s</string>
+    <string name="status_open_window">OPEN WINDOW • AUTO-LOCKS AT %1$s</string>
+    <string name="status_disarmed">SCHEDULE OFF</string>
+    <string name="countdown_label">UNLOCKS AT %1$s</string>
+    <string name="autolock_countdown_label">AUTO-LOCKS AT %1$s</string>
+    <string name="ready_to_lock_label">LOCK WINDOW %1$s – %2$s</string>
+    <string name="action_start_lock">Start</string>
+    <string name="action_lock_early">Lock Now Until %1$s</string>
+    <string name="action_locked_disabled">Locked Until %1$s</string>
+    <string name="action_select_apps_first">Select Apps First</string>
+    <string name="metric_blocked_apps">Blocked Apps</string>
+    <string name="metric_intercepts">Blocked Today</string>
+    <string name="metric_tamper_stops">Tamper Stops</string>
+    <string name="warning_setup_incomplete">Enable Accessibility Guard &amp; Uninstall Protection in Shield tab for tamper-proof locking.</string>
+    <string name="strict_rule_banner">Auto-locks daily at %1$s and unlocks at %2$s. Apps can only be removed during %2$s – %1$s.</string>
+
+    <!-- Confirmation Dialog -->
+    <string name="confirm_lock_title">Start Strict Daily Lock?</string>
+    <string name="confirm_lock_body">Selected apps (%1$d) will follow your strict schedule:\n\n• Daily Auto-Lock: %2$s (automatic, no bypass)\n• Open Edit Window: %3$s – %2$s\n• Selected apps can ONLY be removed during %3$s – %2$s.\n• Uninstall, force-stop, clock edits &amp; Safe Mode prompts are blocked while locked.\n• Survives shutdown and restart automatically.</string>
+    <string name="confirm_lock_cta">Start Lock</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Apps Tab -->
+    <string name="apps_title">Select Apps to Block</string>
+    <string name="apps_locked_hint">Locked until %1$s: you can add more apps, but selected apps can only be removed between %1$s – %2$s.</string>
+    <string name="apps_open_window_hint">Open Window (%1$s – %2$s): edit your blocked app list before auto-lock at %2$s.</string>
+    <string name="apps_unlocked_hint">Choose apps to block when you press Start.</string>
+    <string name="apps_search_placeholder">Search installed apps…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_selected">Selected</string>
+    <string name="apps_empty_title">No Matching Apps</string>
+    <string name="apps_empty_body">Try another search term or switch the filter to All.</string>
+
+    <!-- Shield / Anti-Bypass Tab -->
+    <string name="shield_title">Anti-Bypass Shields</string>
+    <string name="shield_subtitle">Defense layers that keep Lock enforced through restarts, uninstall attempts, and overrides.</string>
+    <string name="layer_accessibility_title">App Blocker &amp; Tamper Guard</string>
+    <string name="layer_accessibility_desc">Blocks selected apps, uninstall dialogs, Settings force-stop, clock changes, and Safe Mode prompts.</string>
+    <string name="layer_admin_title">Uninstall Prevention (Device Admin)</string>
+    <string name="layer_admin_desc">Locks Android\'s Uninstall action while active so Lock cannot be deleted.</string>
+    <string name="layer_reboot_title">Shutdown &amp; Reboot Persistence</string>
+    <string name="layer_reboot_desc">Direct-Boot storage &amp; Boot Receiver automatically resume blocking and 6:00 AM auto-lock after restart.</string>
+    <string name="layer_battery_title">Background Survival</string>
+    <string name="layer_battery_desc">Exempts Lock from battery optimization so the schedule guard stays alive continuously.</string>
+    <string name="layer_safe_mode_title">Hardware Safe Mode Lock (Device Owner)</string>
+    <string name="layer_safe_mode_desc">Kernel-level DISALLOW_SAFE_BOOT blocks holding power/volume buttons to enter Safe Mode.</string>
+    <string name="badge_active">ACTIVE</string>
+    <string name="badge_required">REQUIRED</string>
+    <string name="badge_recommended">RECOMMENDED</string>
+    <string name="badge_advanced">PRO / ADB</string>
+    <string name="badge_protected">ENFORCED</string>
+    <string name="action_enable">Enable</string>
+    <string name="action_copy_adb">Copy ADB Command</string>
+    <string name="adb_copied_toast">ADB Device Owner command copied</string>
+    <string name="action_deactivate_admin">Deactivate Admin</string>
+    <string name="admin_locked_until_midnight">Device Admin cannot be disabled while locked.</string>
+
+    <!-- Settings Tab -->
+    <string name="settings_title">Schedule Settings</string>
+    <string name="settings_subtitle">Configure daily Auto-Lock and Open Window timings.</string>
+    <string name="settings_locked_banner">Timings are locked until %1$s. You can only change timings or stop the schedule during the Open Window (%1$s – %2$s).</string>
+    <string name="settings_autolock_label">Daily Auto-Lock Time</string>
+    <string name="settings_autolock_desc">Blocking automatically activates at this time every day.</string>
+    <string name="settings_unlock_label">Daily Unlock Time</string>
+    <string name="settings_unlock_desc">Blocking unlocks and the edit window opens at this time.</string>
+    <string name="settings_presets_title">Quick Presets</string>
+    <string name="settings_stop_schedule">Stop Daily Auto-Lock</string>
+    <string name="settings_save_time">Apply Time</string>
+
+    <!-- Block Shield Activity -->
+    <string name="block_shield_header">ACCESS BLOCKED</string>
+    <string name="block_shield_tamper_header">BYPASS ATTEMPT BLOCKED</string>
+    <string name="block_shield_app_msg">%1$s is locked until %2$s.</string>
+    <string name="block_shield_tamper_msg">System settings, uninstall, clock edits, and Safe Mode actions are locked until %1$s.</string>
+    <string name="block_shield_return_home">Return to Home</string>
+    <string name="block_shield_open_vault">View Countdown</string>
+</resources>
