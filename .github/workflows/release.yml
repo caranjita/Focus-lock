@@ -1,0 +1,89 @@
+name: Build Release APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      keystore_password:
+        description: "Keystore password (min 6 chars, used only if STORE_PASSWORD secret is not set)"
+        required: false
+        type: string
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Accept Android SDK licenses
+        run: |
+          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          fi
+
+      - name: Prepare Release Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          SECRET_STORE_PASS: ${{ secrets.STORE_PASSWORD }}
+          SECRET_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+          INPUT_PASS: ${{ inputs.keystore_password }}
+        run: |
+          KEYSTORE_FILE="${{ runner.temp }}/my-upload-key.jks"
+          STORE_PASS="${SECRET_STORE_PASS:-$INPUT_PASS}"
+          KEY_PASS="${SECRET_KEY_PASS:-$STORE_PASS}"
+
+          if [ -z "$STORE_PASS" ]; then
+            echo "ERROR: Please set STORE_PASSWORD in GitHub Repo Secrets OR enter a keystore_password (min 6 characters) when running this workflow."
+            exit 1
+          fi
+
+          if [ ${#STORE_PASS} -lt 6 ]; then
+            echo "ERROR: Keystore password must be at least 6 characters (e.g. lock1234)."
+            exit 1
+          fi
+
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+          else
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE_FILE" \
+              -storetype PKCS12 \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -alias upload \
+              -storepass "$STORE_PASS" \
+              -keypass "$KEY_PASS" \
+              -dname "CN=Lock, OU=Mobile, O=Lock, L=IN, ST=IN, C=IN"
+          fi
+
+          echo "::add-mask::$STORE_PASS"
+          echo "::add-mask::$KEY_PASS"
+          echo "KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
+          echo "STORE_PASSWORD=$STORE_PASS" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
+
+      - name: Build Signed Minified Release APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:assembleRelease --no-daemon
+
+      - name: Print APK Size
+        run: ls -lh app/build/outputs/apk/release/app-release.apk
+
+      - name: Upload Signed Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lock-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          retention-days: 30
